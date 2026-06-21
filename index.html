@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SWEET.TV support AI analytics service">
+  <title>SWEET.TV Support AI Analytics</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #edf2f7;
+      --panel: #101828;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #dbe3ee;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    header {
+      background: var(--panel);
+      color: white;
+      padding: 44px 24px;
+    }
+    .wrap {
+      width: min(1120px, calc(100vw - 32px));
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+    header p {
+      max-width: 780px;
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+    main {
+      padding: 28px 0 56px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 146px;
+    }
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .value {
+      margin-top: 10px;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 850;
+    }
+    .value.green { color: var(--green); }
+    .value.amber { color: var(--amber); }
+    .value.red { color: var(--red); }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-top: 16px;
+    }
+    ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: #334155;
+    }
+    code {
+      background: #eef2ff;
+      color: #1e40af;
+      border-radius: 5px;
+      padding: 2px 6px;
+    }
+    a {
+      color: var(--blue);
+      font-weight: 750;
+    }
+    .notice {
+      border-left: 4px solid var(--amber);
+      background: #fffbeb;
+      padding: 14px 16px;
+      border-radius: 8px;
+      color: #78350f;
+      margin-top: 16px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 32px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>SWEET.TV Support AI Analytics</h1>
+      <p>Go-сервис для ежедневной выгрузки ConnectiveOne чатов, анализа качества AI-агента через OpenAI и поиска конкретных улучшений prompt, базы знаний, сценариев и tool/API.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid" aria-label="Project capabilities">
+      <section class="card">
+        <div class="label">Backend</div>
+        <div class="value green">Go</div>
+        <p>HTTP admin, SQLite storage, daily scheduler, CQRS-style commands and queries.</p>
+      </section>
+      <section class="card">
+        <div class="label">Integrations</div>
+        <div class="value amber">2</div>
+        <p>ConnectiveOne chat export and OpenAI Responses API analysis.</p>
+      </section>
+      <section class="card">
+        <div class="label">Pages</div>
+        <div class="value red">static</div>
+        <p>GitHub Pages hosts documentation only. The live admin requires a running Go server.</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>Как это запускается в production</h2>
+      <p>Админка работает как backend-сервис, а не как статический сайт. Для production нужен любой runtime, который умеет запускать Go binary: VPS, Kubernetes, Cloud Run, Fly.io, Render, Railway или аналогичный хостинг.</p>
+      <ul>
+        <li>Секреты хранятся в environment variables или GitHub Actions Secrets.</li>
+        <li><code>/admin</code> и <code>/api/*</code> закрыты Basic Auth.</li>
+        <li>GitHub Pages не получает OpenAI/ConnectiveOne ключи и не содержит реальные чаты.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Что находится в репозитории</h2>
+      <ul>
+        <li>Go-сервис и админка аналитики.</li>
+        <li>Документация по архитектуре, метрикам, безопасности и dashboard workflow.</li>
+        <li>GitHub Actions для тестов и публикации этой статической страницы.</li>
+      </ul>
+      <div class="notice">Live dashboard не публикуется на GitHub Pages, потому что это раскрыло бы внутреннюю аналитику поддержки. Pages используется только как безопасная публичная/внутренняя документация.</div>
+    </section>
+  </main>
+</body>
+</html>
